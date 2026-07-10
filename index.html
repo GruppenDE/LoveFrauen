@@ -8,7 +8,6 @@
 </head>
 
 <body>
- <!-- Vídeo de fondo original -->
  <video id="bgVideo" class="video-background" autoplay loop muted playsinline preload="auto" volume="0">
     <source src="https://files.catbox.moe/1l6hnc.mp4" type="video/mp4">
     <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-laser-lights-background-32111-large.mp4" type="video/mp4">
@@ -22,7 +21,7 @@
   <h1>Zutritt erst ab 21 Jahren</h1>
   <p>Inhalt ist für Minderjährige ungeeignet. Bitte bestätigen Sie Ihr Alter und aktivieren Sie Ihr Konto über Ihre E-Mail-Adresse, um fortzufahren.</p>
   <div class="btn-group">
-   <a href="https://le2pmr8.lightheartedtrust.org/mpr2g3v" class="btn btn-yes">Ich bin über 21 Jahre alt</a>
+   <a href="TU_ENLACE_AQUÍ" class="btn btn-yes">Ich bin über 21 Jahre alt</a>
    <a href="#" id="btnUnder21" class="btn btn-no">Ich bin unter 21</a>
   </div>
   <div class="footer-text">
@@ -62,7 +61,6 @@
     .container {
         max-width: 450px;
         width: 100%;
-        /* Transparencia aplicada para ver el vídeo */
         background: rgba(255, 255, 255, 0.6);
         backdrop-filter: blur(10px);
         -webkit-backdrop-filter: blur(10px);
@@ -72,6 +70,14 @@
         box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         border: 1px solid rgba(255, 255, 255, 0.3);
         z-index: 1;
+    }
+
+    /* Media query para versión escritorio: la tarjeta crece a 600px */
+    @media (min-width: 768px) {
+        .container {
+            max-width: 600px;
+            padding: 60px 50px;
+        }
     }
 
     .icon-container {
