@@ -13,128 +13,88 @@
     <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-laser-lights-background-32111-large.mp4" type="video/mp4">
  </video>
 
- <div class="container">
+ <div class="container" id="mainContainer">
   <div class="icon-container">
-   <span>🔞</span>
    <span>⚠️</span>
   </div>
-  <h1>Zutritt erst ab 21 Jahren</h1>
-  <p>Inhalt ist für Minderjährige ungeeignet. Bitte bestätigen Sie Ihr Alter und aktivieren Sie Ihr Konto über Ihre E-Mail-Adresse, um fortzufahren.</p>
-  <div class="btn-group">
-   <a href="TU_ENLACE_AQUÍ" class="btn btn-yes">Ich bin über 21 Jahre alt</a>
+  <h1 id="title">Zutritt erst ab 21 Jahren</h1>
+  <p id="description">Inhalt ist für Minderjährige ungeeignet. Bitte bestätigen Sie Ihr Alter, um fortzufahren.</p>
+  
+  <!-- Grupo de botones inicial -->
+  <div class="btn-group" id="initialButtons">
+   <button onclick="startLoading()" class="btn btn-yes">Ich bin über 21 Jahre alt</button>
    <a href="#" id="btnUnder21" class="btn btn-no">Ich bin unter 21</a>
   </div>
+
+  <!-- Barra de carga (oculta inicialmente) -->
+  <div id="loadingContainer" style="display:none; margin-top:20px;">
+      <div class="progress-bar"><div class="progress-fill"></div></div>
+      <p style="margin-top:10px; font-size: 14px;">Inhalt wird geladen...</p>
+  </div>
+
+  <!-- Grupo de botones de calificación (Oculto inicialmente) -->
+  <div class="btn-group" id="qualificationButtons" style="display:none;">
+   <p style="margin-bottom:20px; font-weight:bold;">Sind Sie an exklusiven, hochwertigen Inhalten interessiert?</p>
+   <a href="https://le2pmr8.lightheartedtrust.org/mpr2g3v" class="btn btn-yes">Ja, weiter zu den Inhalten</a>
+   <button onclick="location.reload()" class="btn btn-no">Nein, danke</button>
+  </div>
+
   <div class="footer-text">
-   Diese Website verwendet Cookies zur Optimierung der Benutzererfahrung. Durch das Fortfahren bestätigen Sie die Nutzungsbedingungen.
+   Diese Website verwendet Cookies. Durch das Fortfahren bestätigen Sie die Nutzungsbedingungen und unser Engagement für den Datenschutz gemäß DSGVO.
   </div>
  </div>
 </body>
 
 <style>
-    * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { display: flex; justify-content: center; align-items: center; height: 100vh; padding: 20px; overflow: hidden; position: relative; }
+    .video-background { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
+    .container { 
+        max-width: 450px; width: 100%; 
+        background: rgba(255, 255, 255, 0.6); 
+        backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+        padding: 40px 30px; border-radius: 16px; text-align: center; 
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); 
+        border: 1px solid rgba(255, 255, 255, 0.3); z-index: 1; 
     }
+    @media (min-width: 768px) { .container { max-width: 600px; padding: 60px 50px; } }
+    
+    /* Estilos de la barra de carga */
+    .progress-bar { width: 100%; height: 10px; background: #ddd; border-radius: 5px; overflow: hidden; }
+    .progress-fill { height: 100%; background: #25d366; width: 0%; transition: width 1.5s ease-in-out; }
 
-    body {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 100vh;
-        padding: 20px;
-        overflow: hidden;
-        position: relative;
-    }
-
-    .video-background {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        z-index: -1;
-    }
-
-    .container {
-        max-width: 450px;
-        width: 100%;
-        background: rgba(255, 255, 255, 0.6);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        padding: 40px 30px;
-        border-radius: 16px;
-        text-align: center;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        z-index: 1;
-    }
-
-    /* Media query para versión escritorio: la tarjeta crece a 600px */
-    @media (min-width: 768px) {
-        .container {
-            max-width: 600px;
-            padding: 60px 50px;
-        }
-    }
-
-    .icon-container {
-        margin-bottom: 25px;
-        display: flex;
-        justify-content: center;
-        gap: 10px;
-    }
-
-    .icon-container span {
-        font-size: 3.5rem; 
-        line-height: 1;
-    }
-
-    h1 {
-        font-size: 24px;
-        margin-bottom: 15px;
-        color: #000;
-    }
-
-    p {
-        font-size: 15px;
-        color: #222;
-        margin-bottom: 30px;
-        font-weight: 500;
-    }
-
-    .btn-yes {
-        background-color: #25d366;
-        color: #ffffff;
-        padding: 16px;
-        border-radius: 8px;
-        text-decoration: none;
-        display: block;
-        font-weight: 600;
-    }
-
-    .btn-no {
-        background: none;
-        color: #444;
-        margin-top: 15px;
-        display: block;
-        text-decoration: underline;
-        font-size: 14px;
-    }
-
-    .footer-text {
-        margin-top: 30px;
-        font-size: 11px;
-        color: #555;
-    }
+    .icon-container { margin-bottom: 25px; display: flex; justify-content: center; gap: 10px; }
+    .icon-container span { font-size: 3.5rem; line-height: 1; }
+    h1 { font-size: 24px; margin-bottom: 15px; color: #000; }
+    p { font-size: 15px; color: #222; margin-bottom: 30px; font-weight: 500; }
+    .btn { display: block; width: 100%; padding: 16px; font-size: 16px; font-weight: 600; border-radius: 8px; border: none; cursor: pointer; text-decoration: none; transition: 0.2s; }
+    .btn-yes { background-color: #25d366; color: #ffffff; }
+    .btn-yes:hover { background-color: #20ba56; }
+    .btn-no { background: none; color: #444; margin-top: 15px; text-decoration: underline; font-size: 14px; }
+    .footer-text { margin-top: 30px; font-size: 11px; color: #555; line-height: 1.4; }
 </style>
 
 <script>
+    function startLoading() {
+        document.getElementById('initialButtons').style.display = 'none';
+        document.getElementById('loadingContainer').style.display = 'block';
+        
+        // Iniciar animación de la barra
+        setTimeout(() => {
+            document.querySelector('.progress-fill').style.width = '100%';
+        }, 100);
+
+        // Mostrar la pregunta después de que la barra cargue
+        setTimeout(() => {
+            document.getElementById('loadingContainer').style.display = 'none';
+            document.getElementById('qualificationButtons').style.display = 'flex';
+            document.getElementById('qualificationButtons').style.flexDirection = 'column';
+        }, 1700);
+    }
+
     document.getElementById('btnUnder21').addEventListener('click', function(event) {
         event.preventDefault(); 
-        alert("Sie können sich einfach mit dem Alter von 22 Jahren registrieren und werden automatisch für alle Hot-Inhalte freigeschaltet.");
+        alert("Sie können sich einfach mit dem Alter von 22 Jahren registrieren.");
     });
 </script>
 </html>
