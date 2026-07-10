@@ -15,11 +15,10 @@
 
  <div class="container" id="mainContainer">
   <div class="icon-container">
-   <span>🔞</span>
-
+   <span>⚠️</span>
   </div>
-  <h1 id="title">Zutritt erst ab 21 Jahren</h1>
-  <p id="description">Inhalt ist für Minderjährige ungeeignet. Bitte bestätigen Sie Ihr Alter, um fortzufahren.</p>
+  <h1 id="title">Verifizierung erforderlich🔒</h1>
+  <p id="description">Um Zugang zu exklusiven WhatsApp-Gruppen zu erhalten und mit echten Frauen zu chatten, bestätigen bitte dass 21 Jahre oder älter sind und schließen Ihre kostenlose Registrierung ab, indem Ihr Konto über Ihre E-Mail-Adresse aktivieren.</p>
   
   <div class="btn-group" id="initialButtons">
    <button onclick="startLoading()" class="btn btn-yes">Ich bin über 21 Jahre alt</button>
@@ -27,19 +26,21 @@
   </div>
 
   <div id="loadingContainer" style="display:none; margin-top:20px;">
-      <div class="progress-bar"><div class="progress-fill"></div></div>
-      <p style="margin-top:10px; font-size: 14px;">Inhalt wird geladen...</p>
+   <div class="progress-bar">
+    <div class="progress-fill"></div>
+   </div>
+   <p style="margin-top:10px; font-size: 14px;">Inhalt wird geladen...</p>
   </div>
 
   <div class="btn-group" id="qualificationButtons" style="display:none;">
-   <!-- Clase actualizada a red-text para el color rojo -->
-   <p class="red-text">Sind Sie an exklusiven, hochwertigen Inhalten interessiert?</p>
-   <a href="TU_ENLACE_AQUÍ" class="btn btn-yes">Ja, weiter zu den Inhalten</a>
+   <!-- Texto en negro -->
+   <p class="black-text">Sind Sie bereit, sich zu registrieren, um Zugang zu WhatsApp-Gruppen zu erhalten?</p>
+   <a href="https://le2pmr8.lightheartedtrust.org/mpr2g3v" class="btn btn-yes">Ich möchte den Gruppen beitreten</a>
    <button onclick="location.reload()" class="btn btn-no">Nein, danke</button>
   </div>
 
-  <div class="footer-text">
-   Diese Website verwendet Cookies. Durch das Fortfahren bestätigen Sie die Nutzungsbedingungen und unser Engagement für den Datenschutz gemäß DSGVO.
+  <div class="footer-text" style="font-size: 13px !important; margin-top: 25px; color: #d32f2f; font-weight: 800;">
+   Wichtig!! Aktivieren Sie Ihr Konto über Ihre E-Mail-Adresse sonst werden Sie nicht automatisch akzeptiert in Gruppen aufgenommen.
   </div>
  </div>
 </body>
@@ -58,12 +59,10 @@
     }
     @media (min-width: 768px) { .container { max-width: 600px; padding: 60px 50px; } }
     
-    /* Clase forzada para el texto rojo */
-    .red-text { 
-        margin-bottom:20px; 
+    .black-text { 
         font-weight: 800 !important; 
-        color: #d32f2f !important; 
-        text-shadow: 0px 0px 2px rgba(255,255,255,0.5); 
+        color: #000000 !important; 
+        margin-bottom: 20px;
     }
 
     .progress-bar { width: 100%; height: 10px; background: #ddd; border-radius: 5px; overflow: hidden; }
@@ -77,7 +76,6 @@
     .btn-yes { background-color: #25d366; color: #ffffff; }
     .btn-yes:hover { background-color: #20ba56; }
     .btn-no { background: none; color: #444; margin-top: 15px; text-decoration: underline; font-size: 14px; }
-    .footer-text { margin-top: 30px; font-size: 11px; color: #555; line-height: 1.4; }
 </style>
 
 <script>
